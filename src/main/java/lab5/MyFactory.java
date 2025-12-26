@@ -14,10 +14,15 @@ public class MyFactory extends AbstractCandidateFactory<double[]> {
 
     public double[] generateRandomCandidate(Random random) {
         double[] solution = new double[dimension];
-        // x from -5.0 to 5.0
-        // your implementation:
+
+        final double left = -5.0;
+        final double right = 5.0;
+        final double width = right - left;
+
+        for (int k = 0; k < solution.length; k++) {
+            solution[k] = left + width * random.nextDouble();
+        }
 
         return solution;
     }
 }
-
